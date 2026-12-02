@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunset Valley+ HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+    Sunset Valley+ HUD
+    Alle Elemente werden in script.js mit Daten gefüllt (NUI-Nachrichten oder Demo-Modus).
+    Aufbau: Wrapper (.anchor) = Position + Skalierung, inneres Element (.fx) = Ein-/Ausblenden.
+-->
+<div id="hud">
+
+    <!-- Kinomodus: schwarze Balken -->
+    <div id="letterbox"><i class="lb-top"></i><i class="lb-bottom"></i></div>
+
+    <!-- Minimap-Rahmen + Straßen-/Kompassleiste (liegt exakt über der GTA-Minimap) -->
+    <div id="map-group">
+        <div id="street" class="fx out" hidden>
+            <span class="dir" id="st-dir">N</span>
+            <span class="road">
+                <b id="st-street">-</b>
+                <small id="st-zone"></small>
+            </span>
+        </div>
+        <div id="map-frame" class="fx out" hidden></div>
+    </div>
+
+    <!-- Status-Anzeigen (neben der Minimap oder unten mittig) -->
+    <div id="status-anchor" class="anchor">
+        <div id="status"></div>
+    </div>
+
+    <!-- Info-Panel oben rechts -->
+    <div id="info-anchor" class="anchor">
+        <div id="info" class="fx">
+            <div class="logo">
+                <span class="logo-sun" data-icon="sun"></span>
+                <span class="logo-text" id="logo-text">Sunset Valley<sup>+</sup></span>
+            </div>
+            <div class="rows">
+                <div class="row" data-row="id"><span class="ri" data-icon="id"></span><span class="rl">ID</span><b id="p-id">0</b></div>
+                <div class="row money cash" data-row="cash"><span class="ri" data-icon="cash"></span><b id="p-cash">$0</b></div>
+                <div class="row money bank" data-row="bank"><span class="ri" data-icon="bank"></span><b id="p-bank">$0</b></div>
+                <div class="row" data-row="job"><span class="ri" data-icon="briefcase"></span><b id="p-job">Arbeitslos</b></div>
+                <div class="row split" data-row="time">
+                    <span class="part" data-row="clock"><span class="ri" data-icon="clock"></span><b id="p-time">12:00</b></span>
+                    <span class="part" data-row="online"><span class="ri" data-icon="users"></span><b id="p-online">1</b></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benachrichtigungen rechts mittig -->
+    <div id="notify-anchor" class="anchor"><div id="notify"></div></div>
+
+    <!-- Waffe + Tacho unten rechts -->
+    <div id="right-anchor" class="anchor">
+        <div id="weapon" class="fx out" hidden>
+            <div class="w-name"><span class="wi" data-icon="gun"></span><span id="w-name">Waffe</span></div>
+            <div class="w-ammo" id="w-ammo"><b id="w-clip">0</b><span class="w-sep">/</span><span id="w-total">0</span></div>
+        </div>
+
+        <div id="speedo" class="fx out" hidden>
+            <div class="dial">
+                <svg viewBox="0 0 200 200" class="dial-svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="sunsetGrad" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" style="stop-color:var(--g1)"/>
+                            <stop offset="0.55" style="stop-color:var(--g2)"/>
+                            <stop offset="1" style="stop-color:var(--g3)"/>
+                        </linearGradient>
+                    </defs>
+                    <g id="sp-ticks"></g>
+                    <circle class="arc-trk" cx="100" cy="100" r="84"/>
+                    <circle class="arc-val" id="sp-arc" cx="100" cy="100" r="84"/>
+                    <circle class="rpm-trk" cx="100" cy="100" r="70"/>
+                    <circle class="rpm-val" id="sp-rpm" cx="100" cy="100" r="70"/>
+                </svg>
+                <div class="dial-center">
+                    <div class="num" id="sp-speed">0</div>
+                    <div class="unit" id="sp-unit">KM/H</div>
+                    <div class="alt" id="sp-alt" hidden></div>
+                </div>
+                <div class="gear" id="sp-gear">N</div>
+            </div>
+            <div class="digi-rpm"><i id="sp-rpmbar"></i></div>
+            <div class="gauges">
+                <div class="gauge" id="g-fuel"><span class="gi" data-icon="fuel"></span><span class="gbar"><i id="sp-fuel"></i></span></div>
+                <div class="gauge" id="g-eng"><span class="gi" data-icon="wrench"></span><span class="gbar"><i id="sp-eng"></i></span></div>
+            </div>
+            <div class="vicons">
+                <span class="vi" id="vi-locked" data-icon="lock" title="Abgeschlossen"></span>
+                <span class="vi" id="vi-lights" data-icon="light" title="Licht"></span>
+                <span class="vi" id="vi-seatbelt" data-icon="seatbelt" title="Gurt"></span>
+                <span class="vi" id="vi-cruise" data-icon="cruise" title="Tempomat"></span>
+                <span class="vi" id="vi-siren" data-icon="siren" title="Sirene"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interaktions-Hinweis unten mittig -->
+    <div id="help-anchor" class="anchor">
+        <div id="help" class="fx out" hidden><kbd id="h-key">E</kbd><span id="h-text"></span></div>
+    </div>
+</div>
+
+<!-- Einstellungsmenü (/hud) -->
+<div id="settings" class="fx out" hidden>
+    <div class="set-panel" role="dialog" aria-label="HUD-Einstellungen">
+        <header>
+            <div class="set-title"><span class="set-gear" data-icon="gear"></span><div><b>HUD-Einstellungen</b><small>Sunset Valley+</small></div></div>
+            <button class="set-close" id="set-close" data-icon="close" aria-label="Schließen"></button>
+        </header>
+        <nav class="set-tabs" id="set-tabs"></nav>
+        <section class="set-body" id="set-body"></section>
+        <footer>
+            <button class="btn ghost" id="set-reset">Zurücksetzen</button>
+            <span class="set-hint">ESC zum Schließen</span>
+            <button class="btn" id="set-done">Fertig</button>
+        </footer>
+    </div>
+</div>
+
+<!-- Nur im Demo-Modus (Browser) sichtbar -->
+<div id="demo-bg"><div id="demo-map"></div><div class="demo-tag">Demo-Modus · Taste <kbd>H</kbd> öffnet die Einstellungen</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
