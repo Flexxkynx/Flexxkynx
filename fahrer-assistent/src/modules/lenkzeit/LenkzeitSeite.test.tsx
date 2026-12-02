@@ -20,7 +20,7 @@ describe('Lenkzeit-Seite', () => {
     })
 
     expect(await screen.findByText('Noch fahren')).toBeTruthy()
-    expect(screen.getByText('4:30 h')).toBeTruthy()
+    expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === '4:30h')).toBeTruthy()
     expect(screen.getByRole('button', { name: /^Lenken/ }).getAttribute('aria-pressed')).toBe('true')
 
     // gespeichert: Wochenruhe + laufendes Lenken

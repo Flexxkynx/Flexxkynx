@@ -44,7 +44,7 @@ export function Details({ a }: { a: Auswertung }) {
 
       <Card>
         <h2 className="mb-1 text-lg font-bold">Ruhezeiten</h2>
-        <div className="divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="divide-y divide-slate-200 dark:divide-nacht-600">
           {a.tagesruhe.laufend ? (
             <Zeile
               titel="Ruhezeit läuft"
@@ -103,7 +103,7 @@ export function Details({ a }: { a: Auswertung }) {
 
       <Card>
         <h2 className="mb-1 text-lg font-bold">Arbeitszeit (ArbZG)</h2>
-        <div className="divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="divide-y divide-slate-200 dark:divide-nacht-600">
           <Zeile titel="Heute (Lenken + Arbeit)" wert={formatDauer(a.arbeitszeit.heute)} />
           <Zeile
             titel="Ruhepausen heute"

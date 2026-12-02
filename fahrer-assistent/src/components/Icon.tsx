@@ -15,6 +15,10 @@ const PFADE = {
   bereitschaft: <><rect x="4" y="4" width="16" height="16" rx="1" /><path d="M4 20L20 4" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
   muell: <><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></>,
+  kamera: <><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></>,
+  haken: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  schliessen: <path d="M6 6l12 12M18 6L6 18" />,
+  pfeil: <path d="M9 5l7 7-7 7" />,
   offline: <><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01" /><path d="M3 3l18 18" /></>,
 } as const
 

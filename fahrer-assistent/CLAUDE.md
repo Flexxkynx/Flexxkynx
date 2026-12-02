@@ -32,6 +32,19 @@ npm run preview    # Build lokal ansehen (für Offline-Tests)
 - Guter Kontrast bei Sonne und bei Nacht. Jede Farbe braucht eine `dark:`-Variante.
 - Sichere Bereiche beachten (`env(safe-area-inset-*)`), keine horizontalen Scrollbalken.
 
+## Design „Fahrerhaus bei Nacht“
+
+Vorlage: Claude-Design-Canvas https://claude.ai/artifact/WVJxSETk81mYduNRTvzvBi
+(Lenkzeit Nacht/Tag, Abfahrtskontrolle, Startseite). Neue Screens daran ausrichten.
+
+- Farben als Tailwind-Tokens in `src/index.css`: `nacht-950` Grund, `nacht-800` Karten,
+  `nacht-600` Linien/Balkenspur, `akzent-500` (#F5A524) Signalfarbe, `tag-50` heller Grund.
+  Rot nur für Verstöße/Mängel, Grün für erledigt.
+- Schrift: Inter (Text), Space Grotesk (`font-display`: Überschriften, große Zahlen, Kennzeichen).
+  Beide lokal über @fontsource eingebunden, damit sie offline funktionieren.
+- Karten `rounded-[20px]`/`rounded-[22px]`, große Zahlen `tabular-nums`, Labels in Versalien
+  mit `tracking-wider`.
+
 ## Daten und Offline
 
 - Keine Server, kein Konto, keine externen Requests zur Laufzeit. Alles bleibt auf dem Gerät.

@@ -1,11 +1,30 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
 @import "tailwindcss";
 
-/* Farben der App: Amber = Akzent (gut sichtbar bei Tag und Nacht) */
+/*
+ * Design „Fahrerhaus bei Nacht“ (Claude Design, Dezember 2026):
+ * Nachtblau als Grund, Amber als Signalfarbe wie die Tacho-Anzeige,
+ * große Zahlen in Space Grotesk, Text in Inter.
+ */
 @theme {
-  --color-akzent-400: #fbbf24;
-  --color-akzent-500: #f59e0b;
+  --color-akzent-400: #fbbf4a;
+  --color-akzent-500: #f5a524;
   --color-akzent-600: #d97706;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-akzent-700: #b45309;
+
+  --color-nacht-950: #0b1220;
+  --color-nacht-900: #0e1626;
+  --color-nacht-800: #141c2e;
+  --color-nacht-700: #1e2a40;
+  --color-nacht-600: #24304a;
+  --color-nacht-500: #2b3954;
+
+  --color-tag-50: #f2f4f8;
+
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter Variable", system-ui, sans-serif;
 }
 
 @layer base {
@@ -14,9 +33,12 @@
     text-size-adjust: 100%;
   }
   body {
-    @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-tag-50 text-slate-900 antialiased dark:bg-nacht-950 dark:text-slate-100;
     min-height: 100dvh;
     overscroll-behavior-y: none;
+  }
+  h1, h2 {
+    font-family: var(--font-display);
   }
   /* Große, gut sichtbare Fokus-Ringe (auch für Bedienung ohne Touch) */
   :focus-visible {

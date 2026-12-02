@@ -6,7 +6,7 @@ export function BottomNav({ aktiv }: { aktiv: string }) {
   return (
     <nav
       aria-label="Module"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/95"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-nacht-700 dark:bg-nacht-900/95"
     >
       <ul className="mx-auto grid max-w-xl grid-cols-5">
         {MODULE.map((m) => {

@@ -321,10 +321,16 @@ export function auswerten(eintraege: readonly Eintrag[], jetzt: number, optionen
   const tagesenden = ruhen.filter(beendetTag)
   const letzteRuhe = tagesenden[tagesenden.length - 1]
 
-  const offen = eintraege.some((e) => e.ende === null)
+  // Laufende Tätigkeit: auch wenn sie genau jetzt (in derselben Millisekunde) begonnen hat
+  // und deshalb noch keinen Abschnitt in der Zeitleiste hat.
+  const offenerEintrag = eintraege.find((e) => e.ende === null && e.start <= jetzt)
   const letzter = ab[ab.length - 1]
-  const aktuell = offen && letzter && letzter.ende === jetzt ? letzter.typ : null
-  const aktuellSeit = aktuell && letzter ? letzter.start : null
+  const aktuell = offenerEintrag ? offenerEintrag.typ : null
+  const aktuellSeit = !aktuell
+    ? null
+    : letzter && letzter.typ === aktuell && letzter.ende === jetzt
+      ? letzter.start
+      : jetzt
 
   // --- Art. 7: Fahrtunterbrechung -----------------------------------------
   const blockRoh = lenkzeitSeitUnterbrechung(ab)

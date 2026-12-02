@@ -48,7 +48,7 @@ export function Verlauf({
       <Card>
         <h2 className="mb-2 text-lg font-bold">Verlauf (48 h)</h2>
         {sichtbar.length === 0 && <p className="text-base text-slate-600 dark:text-slate-400">Noch keine Einträge.</p>}
-        <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+        <ul className="divide-y divide-slate-200 dark:divide-nacht-600">
           {sichtbar.map(({ e, index }) => {
             const ende = e.ende ?? jetzt
             return (
@@ -65,7 +65,7 @@ export function Verlauf({
                   type="button"
                   aria-label={`Eintrag löschen: ${labelVon(e.typ)}`}
                   onClick={() => window.confirm('Diesen Eintrag löschen?') && onLoeschen(index)}
-                  className="grid size-14 place-items-center rounded-xl text-slate-500 active:bg-slate-200 dark:active:bg-slate-800"
+                  className="grid size-14 place-items-center rounded-xl text-slate-500 active:bg-slate-200 dark:active:bg-nacht-600"
                 >
                   <Icon name="muell" />
                 </button>
@@ -88,7 +88,7 @@ export function Verlauf({
               className={`flex min-h-14 items-center gap-2 rounded-xl px-3 text-base font-semibold ring-2 ${
                 typ === t.typ
                   ? 'bg-akzent-500/20 ring-akzent-500'
-                  : 'ring-slate-200 dark:ring-slate-700'
+                  : 'ring-slate-200 dark:ring-nacht-500'
               }`}
             >
               <Icon name={t.icon} /> {t.label}
@@ -101,7 +101,7 @@ export function Verlauf({
             type="datetime-local"
             value={von}
             onChange={(ev) => setVon(ev.target.value)}
-            className="mt-1 block min-h-14 w-full rounded-xl bg-slate-100 px-3 text-lg dark:bg-slate-800"
+            className="mt-1 block min-h-14 w-full rounded-xl bg-slate-100 px-3 text-lg dark:bg-nacht-600"
           />
         </label>
         <label className="block text-base font-semibold">
@@ -110,7 +110,7 @@ export function Verlauf({
             type="datetime-local"
             value={bis}
             onChange={(ev) => setBis(ev.target.value)}
-            className="mt-1 block min-h-14 w-full rounded-xl bg-slate-100 px-3 text-lg dark:bg-slate-800"
+            className="mt-1 block min-h-14 w-full rounded-xl bg-slate-100 px-3 text-lg dark:bg-nacht-600"
           />
         </label>
         {fehler && <p className="text-base font-semibold text-red-600 dark:text-red-400">{fehler}</p>}

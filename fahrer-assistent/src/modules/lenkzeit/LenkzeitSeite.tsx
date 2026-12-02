@@ -4,21 +4,14 @@ import { Card } from '../../components/Card'
 import { TachoHinweis } from '../../components/TachoHinweis'
 import { useStoredState } from '../../lib/storage'
 import { useJetzt } from '../../lib/useJetzt'
+import { Anzeige } from './Anzeige'
 import { Details } from './Details'
 import { Tasten } from './Tasten'
 import { Verlauf } from './Verlauf'
 import { Warnungen } from './Warnungen'
 import { aufraeumen, loeschen, schichtStarten, wechsleTaetigkeit, type VorherigeRuhe } from './eintraege'
-import { formatDauer } from './format'
-import { MINUTE, auswerten, type Eintrag, type Grenze, type Taetigkeit } from './rules'
+import { MINUTE, auswerten, type Eintrag, type Taetigkeit } from './rules'
 
-const DANN: Record<Grenze, string> = {
-  fahrtunterbrechung: 'dann Fahrtunterbrechung (45 min oder 15 + 30)',
-  tageslenkzeit: 'dann ist die Tageslenkzeit voll',
-  wochenlenkzeit: 'dann ist die Wochen-/Doppelwochenlenkzeit voll',
-  tagesruhe: 'dann muss die tägliche Ruhezeit beginnen',
-  wochenruhe: 'dann muss die wöchentliche Ruhezeit beginnen',
-}
 
 export default function LenkzeitSeite() {
   const [eintraege, setEintraege, geladen] = useStoredState<Eintrag[]>('lenkzeit:eintraege', [])
@@ -54,7 +47,7 @@ export default function LenkzeitSeite() {
                 aria-pressed={vorher === wert}
                 onClick={() => setVorher(wert)}
                 className={`min-h-20 rounded-2xl p-3 text-lg font-bold ring-2 ${
-                  vorher === wert ? 'bg-akzent-500/20 ring-akzent-500' : 'ring-slate-200 dark:ring-slate-700'
+                  vorher === wert ? 'bg-akzent-500/20 ring-akzent-500' : 'ring-slate-200 dark:ring-nacht-500'
                 }`}
               >
                 {titel}
@@ -78,25 +71,7 @@ export default function LenkzeitSeite() {
     <div className="space-y-4">
       <Warnungen liste={a.warnungen} />
 
-      <Card className="text-center">
-        {a.tagesruhe.laufend ? (
-          <>
-            <p className="text-base font-semibold text-slate-600 dark:text-slate-400">Ruhezeit läuft</p>
-            <p className="text-5xl font-extrabold tabular-nums">{formatDauer(a.tagesruhe.laufend.dauer)}</p>
-            <p className="mt-1 text-base text-slate-600 dark:text-slate-400">
-              Danach wieder {formatDauer(a.fahrbarNoch)} Lenkzeit möglich
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-base font-semibold text-slate-600 dark:text-slate-400">Noch fahren</p>
-            <p className={`text-6xl font-extrabold tabular-nums ${a.fahrbarNoch <= 30 ? 'text-red-600 dark:text-red-400' : ''}`}>
-              {formatDauer(a.fahrbarNoch)}
-            </p>
-            <p className="mt-1 text-base text-slate-600 dark:text-slate-400">{DANN[a.begrenztDurch]}</p>
-          </>
-        )}
-      </Card>
+      <Anzeige a={a} />
 
       <Tasten aktuell={a.aktuell} laeuftMin={laeuftMin} onWahl={wechsle} />
       <p className="px-1 text-sm text-slate-600 dark:text-slate-400">

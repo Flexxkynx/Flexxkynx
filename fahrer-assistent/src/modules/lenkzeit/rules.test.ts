@@ -95,6 +95,19 @@ describe('normalisiere', () => {
     ])
   })
 
+  it('eine Tätigkeit, die genau jetzt beginnt, gilt als laufend', () => {
+    const a = auswerten(
+      [
+        { typ: 'pause', start: uhr(0, 6) - 45 * STUNDE, ende: uhr(0, 6) },
+        { typ: 'lenken', start: uhr(0, 6), ende: null },
+      ],
+      uhr(0, 6),
+    )
+    expect(a.aktuell).toBe('lenken')
+    expect(a.aktuellSeit).toBe(uhr(0, 6))
+    expect(a.tagesruhe.laufend).toBeNull()
+  })
+
   it('ignoriert Einträge in der Zukunft und solche ohne Dauer', () => {
     const ab = normalisiere(
       [

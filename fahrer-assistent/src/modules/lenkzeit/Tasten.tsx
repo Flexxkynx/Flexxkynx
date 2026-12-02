@@ -28,7 +28,7 @@ export function Tasten({
             className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl p-3 text-lg font-bold ring-2 transition-colors disabled:opacity-40 ${
               aktiv
                 ? 'bg-akzent-500 text-slate-950 ring-akzent-600'
-                : 'bg-white text-slate-800 ring-slate-200 active:bg-slate-100 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-700 dark:active:bg-slate-800'
+                : 'bg-white text-slate-800 ring-slate-200 active:bg-slate-100 dark:bg-nacht-800 dark:text-slate-100 dark:ring-nacht-500 dark:active:bg-nacht-600'
             }`}
           >
             <Icon name={t.icon} className="size-9" />

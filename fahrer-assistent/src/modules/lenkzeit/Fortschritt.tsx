@@ -15,7 +15,7 @@ export function Fortschritt({ titel, wert, max, zusatz }: { titel: string; wert:
           <span className="text-slate-500 dark:text-slate-400"> / {formatDauer(max)}</span>
         </span>
       </div>
-      <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+      <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-nacht-600">
         <div className={`h-full rounded-full ${farbe}`} style={{ width: `${anteil * 100}%` }} />
       </div>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

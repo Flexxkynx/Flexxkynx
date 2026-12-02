@@ -1,0 +1,91 @@
+{
+  "stand": "2026-12",
+  "quelle": "§ 23 StVO, StVZO, DGUV Vorschrift 70 – siehe .claude/skills/fahrer-assistent/references/abfahrtskontrolle.md",
+  "bereiche": [
+    {
+      "id": "papiere",
+      "titel": "Papiere",
+      "punkte": [
+        { "id": "fuehrerschein", "text": "Führerschein mit Schlüsselzahl 95" },
+        { "id": "fahrerkarte", "text": "Fahrerkarte gesteckt, Nachweise der letzten 56 Tage" },
+        { "id": "zulassung", "text": "Zulassung Zugmaschine und Anhänger/Auflieger" },
+        { "id": "fracht", "text": "Frachtbrief / CMR, Lieferscheine" },
+        { "id": "adr", "text": "Bei Gefahrgut: ADR-Papiere, schriftliche Weisungen, Schulungsbescheinigung", "hinweis": "Kein Gefahrgut: einfach abhaken" }
+      ]
+    },
+    {
+      "id": "aussen",
+      "titel": "Außen",
+      "punkte": [
+        { "id": "beleuchtung", "text": "Beleuchtung und Blinker" },
+        { "id": "reifen", "text": "Reifen: Profil, Luftdruck, Schäden" },
+        { "id": "radmuttern", "text": "Radmuttern: fest, keine Rostfahnen" },
+        { "id": "spiegel", "text": "Spiegel sauber und eingestellt" },
+        { "id": "kennzeichen", "text": "Kennzeichen vorne und hinten" },
+        { "id": "unterfahrschutz", "text": "Unterfahrschutz, Kotflügel, Spritzschutz" },
+        { "id": "leck", "text": "Keine Flüssigkeit unter dem Fahrzeug" }
+      ]
+    },
+    {
+      "id": "kupplung",
+      "titel": "Kupplung",
+      "punkte": [
+        { "id": "sattel", "text": "Sattelkupplung verriegelt und gesichert / Anhängerkupplung eingerastet" },
+        { "id": "luft", "text": "Luftleitungen dicht und richtig angeschlossen" },
+        { "id": "strom", "text": "Stromleitungen (24 V, ABS/EBS) eingesteckt" },
+        { "id": "stuetzwinde", "text": "Stützwinde ganz oben, Kurbel gesichert" }
+      ]
+    },
+    {
+      "id": "bremse",
+      "titel": "Bremse",
+      "punkte": [
+        { "id": "luftdruck", "text": "Luftdruck aufgefüllt, keine Warnleuchte" },
+        { "id": "dichtigkeit", "text": "Dichtigkeit: kein Druckabfall, kein Zischen" },
+        { "id": "feststell", "text": "Feststellbremse wirkt" },
+        { "id": "bremsprobe", "text": "Bremsprobe beim Anfahren" }
+      ]
+    },
+    {
+      "id": "motorraum",
+      "titel": "Motorraum",
+      "punkte": [
+        { "id": "oel", "text": "Motoröl" },
+        { "id": "kuehlwasser", "text": "Kühlflüssigkeit" },
+        { "id": "adblue", "text": "AdBlue" },
+        { "id": "waschwasser", "text": "Scheibenwaschwasser" }
+      ]
+    },
+    {
+      "id": "fahrerhaus",
+      "titel": "Fahrerhaus",
+      "punkte": [
+        { "id": "kontrollleuchten", "text": "Kontrollleuchten nach dem Start aus" },
+        { "id": "tacho", "text": "Tacho: Karte, Land, Tätigkeit" },
+        { "id": "scheiben", "text": "Scheiben und Wischer" },
+        { "id": "hupe", "text": "Hupe" }
+      ]
+    },
+    {
+      "id": "ausruestung",
+      "titel": "Ausrüstung",
+      "punkte": [
+        { "id": "warnweste", "text": "Warnweste griffbereit" },
+        { "id": "warndreieck", "text": "Warndreieck" },
+        { "id": "warnleuchte", "text": "Warnleuchte" },
+        { "id": "verbandkasten", "text": "Verbandkasten (Ablaufdatum)" },
+        { "id": "unterlegkeile", "text": "Unterlegkeile" },
+        { "id": "feuerloescher", "text": "Feuerlöscher (Prüfdatum)", "hinweis": "Pflicht bei Gefahrgut, sonst oft Firmenvorgabe" }
+      ]
+    },
+    {
+      "id": "ladung",
+      "titel": "Ladung",
+      "punkte": [
+        { "id": "sicherung", "text": "Ladungssicherung geprüft, Gurte gespannt" },
+        { "id": "gewicht", "text": "Gewicht und Achslasten in Ordnung" },
+        { "id": "verschluss", "text": "Türen, Plane und Bordwände geschlossen" }
+      ]
+    }
+  ]
+}
