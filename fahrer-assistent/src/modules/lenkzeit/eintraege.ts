@@ -1,7 +1,7 @@
 import { STUNDE, TAG, type Eintrag, type Taetigkeit } from './rules'
 
-/** Wie lange Einträge aufbewahrt werden: 56 Tage Nachweispflicht + Puffer */
-export const AUFBEWAHRUNG_TAGE = 63
+/** Aufbewahrung: 16 Wochen für den Arbeitszeit-Schnitt (ArbZG) + Puffer; deckt auch die 56 Tage Nachweis ab */
+export const AUFBEWAHRUNG_TAGE = 126
 
 export type VorherigeRuhe = 'wochenruhe' | 'tagesruhe'
 

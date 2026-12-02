@@ -38,3 +38,15 @@ export function ausDatetimeLocal(wert: string): number | null {
   const ts = new Date(wert).getTime()
   return Number.isNaN(ts) ? null : ts
 }
+
+/** Farben je Tätigkeit – überall gleich (Tasten, Tagesband, Plan) */
+export const FARBE: Record<Taetigkeit, { hex: string; aktiv: string }> = {
+  lenken: { hex: '#F5A524', aktiv: 'bg-akzent-500 text-slate-950 ring-akzent-600' },
+  pause: { hex: '#34D399', aktiv: 'bg-emerald-400 text-emerald-950 ring-emerald-500' },
+  arbeit: { hex: '#38BDF8', aktiv: 'bg-sky-400 text-sky-950 ring-sky-500' },
+  bereitschaft: { hex: '#94A3B8', aktiv: 'bg-slate-300 text-slate-900 ring-slate-400' },
+}
+
+export function uhrzeit(ts: number): string {
+  return new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+}

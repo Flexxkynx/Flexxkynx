@@ -55,8 +55,8 @@ describe('loeschen und aufraeumen', () => {
     ]
     expect(loeschen(e, 0)).toEqual([e[1]])
   })
-  it('behält die letzten 63 Tage und laufende Einträge', () => {
-    const jetzt = T0 + 100 * TAG
+  it('behält die letzten 126 Tage und laufende Einträge', () => {
+    const jetzt = T0 + 200 * TAG
     const e: Eintrag[] = [
       { typ: 'lenken', start: T0, ende: T0 + STUNDE },
       { typ: 'lenken', start: jetzt - 60 * TAG, ende: jetzt - 60 * TAG + STUNDE },

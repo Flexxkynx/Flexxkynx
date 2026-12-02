@@ -165,12 +165,13 @@
       "id": "arbeitszeit",
       "thema": "lenkzeit",
       "titel": "Arbeitszeit und Ruhepausen (ArbZG)",
-      "quelle": "§ 4 und § 21a ArbZG",
-      "stichworte": ["arbzg", "48 stunden", "60 stunden", "ruhepause", "30 minuten", "nachtarbeit", "bereitschaft"],
+      "quelle": "§ 3, § 4 und § 21a ArbZG",
+      "stichworte": ["arbzg", "10 stunden", "48 stunden", "60 stunden", "ruhepause", "30 minuten", "nachtarbeit", "bereitschaft", "tarifvertrag", "laden"],
       "bloecke": [
         {
           "typ": "liste",
           "punkte": [
+            "Täglich höchstens 10 h Arbeitszeit (§ 3 ArbZG) – mehr nur, wenn ein Tarifvertrag es erlaubt. Be- und Entladen zählt mit.",
             "Wöchentlich höchstens 48 h, bis 60 h, wenn der Schnitt über 4 Monate oder 16 Wochen bei 48 h bleibt.",
             "Arbeitszeit = Lenken + andere Arbeit. Bereitschaftszeit zählt bei Fahrern nicht als Arbeitszeit.",
             "Ruhepause: über 6 h Arbeit mind. 30 min, über 9 h mind. 45 min, in Abschnitten von mind. 15 min.",

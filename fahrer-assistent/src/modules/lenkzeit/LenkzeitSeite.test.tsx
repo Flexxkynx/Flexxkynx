@@ -19,7 +19,8 @@ describe('Lenkzeit-Seite', () => {
       fireEvent.click(screen.getByRole('button', { name: /^Lenken/ }))
     })
 
-    expect(await screen.findByText('Noch fahren')).toBeTruthy()
+    expect((await screen.findAllByText('Noch fahren')).length).toBeGreaterThan(0)
+    expect(screen.getByText('Tagesplan')).toBeTruthy()
     expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === '4:30h')).toBeTruthy()
     expect(screen.getByRole('button', { name: /^Lenken/ }).getAttribute('aria-pressed')).toBe('true')
 

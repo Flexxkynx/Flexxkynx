@@ -1,5 +1,4 @@
 import { Card } from '../../components/Card'
-import { Fortschritt } from './Fortschritt'
 import { formatDauer, formatZeitpunkt } from './format'
 import { GRENZEN, type Auswertung } from './rules'
 
@@ -19,29 +18,6 @@ export function Details({ a }: { a: Auswertung }) {
   const j = a.jetzt
   return (
     <>
-      <Card className="space-y-5">
-        <h2 className="text-lg font-bold">Lenkzeiten</h2>
-        <Fortschritt
-          titel="Bis zur Fahrtunterbrechung"
-          wert={a.block.gelenkt}
-          max={GRENZEN.blockLenk}
-          zusatz={a.block.teilpause15 ? '15-min-Teil genommen, jetzt 30 min reichen' : undefined}
-        />
-        <Fortschritt
-          titel="Heute"
-          wert={a.tag.gelenkt}
-          max={a.tag.grenze}
-          zusatz={a.tag.verlaengerungMoeglich ? '10-h-Tag möglich' : 'nur 9 h (beide 10-h-Tage genutzt)'}
-        />
-        <Fortschritt titel="Diese Woche" wert={a.woche.gelenkt} max={GRENZEN.wocheLenk} />
-        <Fortschritt
-          titel="Doppelwoche"
-          wert={a.woche.gelenkt + a.woche.vorwoche}
-          max={GRENZEN.doppelwocheLenk}
-          zusatz={`Vorwoche ${formatDauer(a.woche.vorwoche)}`}
-        />
-      </Card>
-
       <Card>
         <h2 className="mb-1 text-lg font-bold">Ruhezeiten</h2>
         <div className="divide-y divide-slate-200 dark:divide-nacht-600">
@@ -104,13 +80,26 @@ export function Details({ a }: { a: Auswertung }) {
       <Card>
         <h2 className="mb-1 text-lg font-bold">Arbeitszeit (ArbZG)</h2>
         <div className="divide-y divide-slate-200 dark:divide-nacht-600">
-          <Zeile titel="Heute (Lenken + Arbeit)" wert={formatDauer(a.arbeitszeit.heute)} />
+          <Zeile
+            titel="Heute (Lenken + Arbeit)"
+            wert={`${formatDauer(a.arbeitszeit.heute)} / ${formatDauer(a.arbeitszeit.grenzeTag)}`}
+            hinweis="§ 3 ArbZG – Be- und Entladen zählt mit"
+          />
           <Zeile
             titel="Ruhepausen heute"
             wert={`${Math.floor(a.arbeitszeit.pausen)} min`}
             hinweis={a.arbeitszeit.pausenNoetig ? `nötig: ${a.arbeitszeit.pausenNoetig} min (Abschnitte ≥ 15 min)` : 'ab 6 h: 30 min, ab 9 h: 45 min'}
           />
-          <Zeile titel="Diese Woche" wert={`${formatDauer(a.arbeitszeit.woche)} / 60:00 h`} hinweis="im Schnitt höchstens 48 h" />
+          <Zeile titel="Diese Woche" wert={`${formatDauer(a.arbeitszeit.woche)} / 60:00 h`} />
+          <Zeile
+            titel="Ø pro Woche"
+            wert={a.arbeitszeit.schnitt !== null ? formatDauer(a.arbeitszeit.schnitt) : '–'}
+            hinweis={
+              a.arbeitszeit.schnitt !== null
+                ? `aus ${a.arbeitszeit.schnittWochen} ${a.arbeitszeit.schnittWochen === 1 ? 'Woche' : 'Wochen'} · erlaubt 48 h im Schnitt (16 Wochen)`
+                : 'erlaubt 48 h im Schnitt über 16 Wochen'
+            }
+          />
         </div>
       </Card>
     </>

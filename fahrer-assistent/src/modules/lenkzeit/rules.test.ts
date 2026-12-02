@@ -108,6 +108,18 @@ describe('normalisiere', () => {
     expect(a.tagesruhe.laufend).toBeNull()
   })
 
+  it('die Ruhe vor einer Tätigkeit, die genau jetzt beginnt, zählt mit', () => {
+    const a = auswerten(
+      [
+        { typ: 'arbeit', start: uhr(0, 6), ende: uhr(0, 16) },
+        { typ: 'lenken', start: uhr(1, 6), ende: null },
+      ],
+      uhr(1, 6),
+    )
+    expect(a.tag.beginn).toBe(uhr(1, 6))
+    expect(a.arbeitszeit.heute).toBe(0)
+  })
+
   it('ignoriert Einträge in der Zukunft und solche ohne Dauer', () => {
     const ab = normalisiere(
       [
@@ -444,6 +456,36 @@ describe('Arbeitszeitgesetz (§ 4, § 21a)', () => {
 })
 
 // ---------------------------------------------------------------------------
+describe('Arbeitszeit: Tag und Schnitt', () => {
+  it('Arbeitszeit begrenzt die Restfahrzeit', () => {
+    // 8 h Arbeit (Beladen) + 1:30 h Lenken → nur noch 0:30 h bis 10 h Arbeitszeit
+    const { eintraege, ende } = folge(uhr(0, 5), [['arbeit', 240], ['pause', 45], ['arbeit', 240], ['pause', 15], ['lenken', 90]], true)
+    const a = auswerten([wochenruheBis(uhr(0, 5)), ...eintraege], ende)
+    expect(a.arbeitszeit.rest).toBe(30)
+    expect(a.fahrbarNoch).toBe(30)
+    expect(a.begrenztDurch).toBe('arbeitszeit')
+  })
+
+  it('Ø der abgeschlossenen Wochen, gelbe Warnung über 48 h ab 4 Wochen Daten', () => {
+    const alle: Eintrag[] = []
+    for (let w = 1; w <= 5; w++) {
+      for (let d = 0; d < 5; d++) {
+        const t = MO - w * WOCHE + d * TAG
+        alle.push({ typ: 'arbeit', start: t + 6 * STUNDE, ende: t + 16 * STUNDE }) // 10 h → 50 h/Woche
+      }
+    }
+    const a = auswerten(alle, uhr(0, 8))
+    expect(a.arbeitszeit.schnittWochen).toBe(5)
+    expect(a.arbeitszeit.schnitt).toBe(50 * 60)
+    expect(a.warnungen.find((x) => x.text.startsWith('Ø'))?.stufe).toBe('gelb')
+  })
+
+  it('ohne ältere Daten kein Schnitt', () => {
+    const a = auswerten([{ typ: 'arbeit', start: uhr(0, 6), ende: null }], uhr(0, 7))
+    expect(a.arbeitszeit.schnitt).toBeNull()
+  })
+})
+
 describe('„Wie lange darf ich noch fahren?“', () => {
   it('Beispiel aus dem Skill: 1:50 h bis zur Pause, Fahrtunterbrechung begrenzt', () => {
     // Ruhe endet 05:00, 3:30 h gelenkt, 45 min Pause, 2:40 h gelenkt → 6:10 h am Tag
@@ -496,16 +538,27 @@ describe('Beispielwoche', () => {
     return alle
   }
 
-  it('Mo + Di 9:30 h, Mi–Fr 9:00 h: keine rote Warnung', () => {
+  it('Mo + Di 9:30 h, Mi–Fr 9:00 h: keine Verstöße gegen die VO 561', () => {
     const alle = woche([60, 60, 30, 30, 30])
     for (let i = 0; i < 5; i++) {
       const a = auswerten(alle, uhr(i, 18, 10))
-      expect(a.warnungen.filter((w) => w.stufe === 'rot')).toEqual([])
+      expect(a.warnungen.filter((w) => w.stufe === 'rot' && w.regel.includes('561'))).toEqual([])
     }
     const freitag = auswerten(alle, uhr(4, 18, 10))
     expect(freitag.tag.zehnStundenTageGenutzt).toBe(2)
     expect(freitag.tag.grenze).toBe(540)
     expect(freitag.woche.gelenkt).toBe(2 * 570 + 3 * 540)
+  })
+
+  it('aber: 9:30 h Lenken + 1 h Arbeit sind mehr als 10 h Arbeitszeit (ArbZG)', () => {
+    const montag = auswerten(woche([60]), uhr(0, 18, 10))
+    expect(montag.arbeitszeit.heute).toBe(570 + 60)
+    expect(montag.warnungen.find((w) => w.regel === '§ 3 ArbZG')?.stufe).toBe('rot')
+  })
+
+  it('mit Tarifvertrag 12 h Höchstarbeitszeit kein ArbZG-Verstoß', () => {
+    const montag = auswerten(woche([60]), uhr(0, 18, 10), { arbeitTagMax: 12 * 60 })
+    expect(montag.warnungen.filter((w) => w.regel === '§ 3 ArbZG')).toEqual([])
   })
 
   it('dritter Tag über 9 h in derselben Woche ist ein Verstoß', () => {

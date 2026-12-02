@@ -127,6 +127,9 @@ Beginn der regelmäßigen Wochenruhe von mehr als 45 h, die als Ausgleich dient 
 
 - Wöchentliche Arbeitszeit **höchstens 48 h**, verlängerbar auf **60 h**, wenn im Schnitt von
   **4 Kalendermonaten oder 16 Wochen** 48 h nicht überschritten werden.
+- **Täglich höchstens 10 h Arbeitszeit** (§ 3 ArbZG: 8 h, verlängerbar auf 10 h). Ein Tarifvertrag
+  kann nach § 7 ArbZG mehr erlauben – nur dann. Be- und Entladen zählt mit: 10 h Lenken plus
+  1 h Laden sind schon über der Grenze.
 - Arbeitszeit = Lenkzeit + andere Arbeit. **Bereitschaftszeit** zählt bei Fahrern nach
   § 21a Abs. 3 **nicht** als Arbeitszeit.
 - **Ruhepausen** (§ 4 ArbZG): bei **mehr als 6 h** Arbeit mindestens **30 min**, bei **mehr
@@ -196,5 +199,8 @@ genutzt wurden) − bisherige Tageslenkzeit.
 
 **Spätester Beginn der Tagesruhe** = Ende der letzten Ruhe + 24 h − 11 h (bzw. − 9 h bei
 reduzierter Ruhe, wenn noch eine von drei frei ist).
+
+**Restliche Arbeitszeit heute** = 10 h (bzw. tariflich erlaubter Wert) − (Lenken + Arbeit seit der
+letzten Ruhe).
 
 Der kleinste dieser Werte begrenzt die nächste Fahrt.

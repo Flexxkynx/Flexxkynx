@@ -59,6 +59,11 @@ export const GRENZEN = {
   arbzgMaxAmStueck: 6 * 60,
   /** ArbZG § 21a Abs. 4: höchstens 60 h pro Woche (Schnitt 48 h) */
   arbzgWocheMax: 60 * 60,
+  /** ArbZG § 3: höchstens 10 h Arbeitszeit pro Tag (Tarifvertrag kann abweichen, § 7) */
+  arbzgTagMax: 10 * 60,
+  /** ArbZG § 21a Abs. 4: im Schnitt 48 h pro Woche über 4 Monate bzw. 16 Wochen */
+  arbzgWocheSchnitt: 48 * 60,
+  arbzgSchnittWochen: 16,
 } as const
 
 export type Taetigkeit = 'lenken' | 'pause' | 'arbeit' | 'bereitschaft'
@@ -100,7 +105,14 @@ export interface Warnung {
   regel: string
 }
 
-export type Grenze = 'fahrtunterbrechung' | 'tageslenkzeit' | 'wochenlenkzeit' | 'tagesruhe' | 'wochenruhe'
+export type Grenze =
+  | 'fahrtunterbrechung'
+  | 'tageslenkzeit'
+  | 'wochenlenkzeit'
+  | 'tagesruhe'
+  | 'wochenruhe'
+  | 'arbeitszeit'
+  | 'ruhepause'
 
 export interface Ausgleich {
   /** fehlende Minuten zur regulären Wochenruhe */
@@ -148,7 +160,20 @@ export interface Auswertung {
     ausgleich: Ausgleich[]
   }
   /** ArbZG */
-  arbeitszeit: { heute: number; pausen: number; pausenNoetig: number; amStueck: number; woche: number }
+  arbeitszeit: {
+    heute: number
+    pausen: number
+    pausenNoetig: number
+    amStueck: number
+    woche: number
+    /** Höchstarbeitszeit pro Tag (Standard 10 h) */
+    grenzeTag: number
+    /** Rest bis Tages- oder Wochenhöchstarbeitszeit, je nachdem was kleiner ist */
+    rest: number
+    /** Ø Wochenarbeitszeit der abgeschlossenen Wochen (bis 16), null ohne Daten */
+    schnitt: number | null
+    schnittWochen: number
+  }
   /** Wie lange darf jetzt noch gefahren werden, und welche Grenze kommt zuerst */
   fahrbarNoch: number
   begrenztDurch: Grenze
@@ -201,9 +226,11 @@ function anhaengen(out: Abschnitt[], a: Abschnitt) {
  */
 export function normalisiere(eintraege: readonly Eintrag[], jetzt: number): Abschnitt[] {
   const sortiert = eintraege
-    .filter((e) => e.start < jetzt)
+    .filter((e) => e.start <= jetzt)
     .map((e) => ({ typ: e.typ, start: e.start, ende: Math.min(e.ende ?? jetzt, jetzt) }))
-    .filter((e) => e.ende > e.start)
+    // Einträge ohne Dauer bleiben vorerst drin: Sie markieren das Ende einer Lücke
+    // (z. B. Ruhezeit bis zu einer Tätigkeit, die genau jetzt beginnt)
+    .filter((e) => e.ende >= e.start)
     .sort((a, b) => a.start - b.start)
 
   let leiste: Abschnitt[] = []
@@ -225,7 +252,7 @@ export function normalisiere(eintraege: readonly Eintrag[], jetzt: number): Absc
   for (const a of leiste) {
     const letzter = out[out.length - 1]
     if (letzter && a.start > letzter.ende) anhaengen(out, { typ: 'pause', start: letzter.ende, ende: a.start })
-    anhaengen(out, a)
+    if (a.ende > a.start) anhaengen(out, a)
   }
   return out
 }
@@ -312,10 +339,13 @@ function arbeitstage(ab: readonly Abschnitt[], tagesenden: readonly Ruhe[], jetz
 export interface Optionen {
   /** Abstand der Ortszeit zu UTC in Minuten, für den Wochenbeginn (Montag 00:00) */
   offsetMin?: number
+  /** Höchstarbeitszeit pro Tag in Minuten (Standard 600 = 10 h, Tarifvertrag kann abweichen) */
+  arbeitTagMax?: number
 }
 
 export function auswerten(eintraege: readonly Eintrag[], jetzt: number, optionen: Optionen = {}): Auswertung {
   const offset = optionen.offsetMin ?? 0
+  const arbeitTagMax = optionen.arbeitTagMax ?? GRENZEN.arbzgTagMax
   const ab = normalisiere(eintraege, jetzt)
   const ruhen = findeRuhezeiten(ab)
   const tagesenden = ruhen.filter(beendetTag)
@@ -414,7 +444,27 @@ export function auswerten(eintraege: readonly Eintrag[], jetzt: number, optionen
   const pausenNoetig =
     arbeitHeute > 9 * 60 ? GRENZEN.arbzgPauseAb9h : arbeitHeute > 6 * 60 ? GRENZEN.arbzgPauseAb6h : 0
   const arbeitWoche = summeIn(ab, 'lenken', wBeginn, jetzt) + summeIn(ab, 'arbeit', wBeginn, jetzt)
-  const arbeitszeit = { heute: arbeitHeute, pausen, pausenNoetig, amStueck, woche: arbeitWoche }
+  // Ø über abgeschlossene Wochen, in denen es schon Einträge gab (höchstens 16)
+  const erster = ab[0]?.start ?? jetzt
+  let schnittSumme = 0
+  let schnittWochen = 0
+  for (let i = 1; i <= GRENZEN.arbzgSchnittWochen; i++) {
+    const von = wBeginn - i * WOCHE
+    if (von + WOCHE <= erster) break
+    schnittSumme += summeIn(ab, 'lenken', von, von + WOCHE) + summeIn(ab, 'arbeit', von, von + WOCHE)
+    schnittWochen++
+  }
+  const arbeitszeit = {
+    heute: arbeitHeute,
+    pausen,
+    pausenNoetig,
+    amStueck,
+    woche: arbeitWoche,
+    grenzeTag: arbeitTagMax,
+    rest: Math.min(arbeitTagMax - arbeitHeute, GRENZEN.arbzgWocheMax - arbeitWoche),
+    schnitt: schnittWochen ? schnittSumme / schnittWochen : null,
+    schnittWochen,
+  }
 
   // --- Wie lange noch fahren? -----------------------------------------------
   const ruheSpaetestens = spaetestensReduziert ?? spaetestensRegulaer
@@ -423,6 +473,8 @@ export function auswerten(eintraege: readonly Eintrag[], jetzt: number, optionen
     ['tageslenkzeit', tag.rest],
     ['wochenlenkzeit', woche.rest],
     ['tagesruhe', (ruheSpaetestens - jetzt) / MINUTE],
+    ['arbeitszeit', arbeitszeit.rest],
+    ['ruhepause', GRENZEN.arbzgMaxAmStueck - amStueck],
   ]
   if (wochenruheSpaetestens !== null) kandidaten.push(['wochenruhe', (wochenruheSpaetestens - jetzt) / MINUTE])
   kandidaten.sort((a, b) => a[1] - b[1])
@@ -577,6 +629,22 @@ export function pruefeWarnungen(a: WarnEingabe): Warnung[] {
         regel: '§ 4 ArbZG',
       })
     }
+  }
+  if (!a.tagesruhe.laufend) {
+    const arbeitet = a.aktuell === 'lenken' || a.aktuell === 'arbeit'
+    const restTag = a.arbeitszeit.grenzeTag - a.arbeitszeit.heute
+    if (restTag < 0) {
+      w.push({ stufe: 'rot', text: `Tägliche Arbeitszeit um ${formatDauer(-restTag)} überschritten`, regel: '§ 3 ArbZG' })
+    } else if (arbeitet && restTag <= GRENZEN.warnVorlauf) {
+      w.push({ stufe: 'gelb', text: `Nur noch ${formatDauer(restTag)} Arbeitszeit heute`, regel: '§ 3 ArbZG' })
+    }
+  }
+  if (a.arbeitszeit.schnitt !== null && a.arbeitszeit.schnittWochen >= 4 && a.arbeitszeit.schnitt > GRENZEN.arbzgWocheSchnitt) {
+    w.push({
+      stufe: 'gelb',
+      text: `Ø ${formatDauer(a.arbeitszeit.schnitt)} Arbeitszeit pro Woche – erlaubt sind im Schnitt 48 h`,
+      regel: '§ 21a Abs. 4 ArbZG',
+    })
   }
   if (a.arbeitszeit.woche > GRENZEN.arbzgWocheMax) {
     w.push({ stufe: 'rot', text: 'Mehr als 60 h Arbeitszeit in dieser Woche', regel: '§ 21a Abs. 4 ArbZG' })

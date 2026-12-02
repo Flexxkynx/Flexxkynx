@@ -7,6 +7,8 @@ export const DANN: Record<Grenze, string> = {
   wochenlenkzeit: 'dann ist die Wochen-/Doppelwochenlenkzeit voll',
   tagesruhe: 'dann muss die tägliche Ruhezeit beginnen',
   wochenruhe: 'dann muss die wöchentliche Ruhezeit beginnen',
+  arbeitszeit: 'dann ist die erlaubte Arbeitszeit erreicht',
+  ruhepause: 'dann Ruhepause (6 h Arbeit am Stück erreicht)',
 }
 
 /** 9 Segmente à 30 min = der 4,5-h-Block bis zur Fahrtunterbrechung */
