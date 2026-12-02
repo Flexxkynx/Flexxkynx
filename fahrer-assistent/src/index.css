@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Farben der App: Amber = Akzent (gut sichtbar bei Tag und Nacht) */
+@theme {
+  --color-akzent-400: #fbbf24;
+  --color-akzent-500: #f59e0b;
+  --color-akzent-600: #d97706;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  /* Große, gut sichtbare Fokus-Ringe (auch für Bedienung ohne Touch) */
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-akzent-500;
+  }
+}
