@@ -19,6 +19,7 @@ const PFADE = {
   haken: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   schliessen: <path d="M6 6l12 12M18 6L6 18" />,
   pfeil: <path d="M9 5l7 7-7 7" />,
+  suche: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></>,
   offline: <><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01" /><path d="M3 3l18 18" /></>,
 } as const
 

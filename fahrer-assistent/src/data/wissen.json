@@ -1,0 +1,619 @@
+{
+  "stand": "2026-12",
+  "hinweis": "Inhalte entsprechen .claude/skills/fahrer-assistent/references/*.md – bei Änderungen beide Stellen anpassen.",
+  "themen": [
+    { "id": "lenkzeit", "titel": "Lenk- & Ruhezeiten" },
+    { "id": "tacho", "titel": "Tacho & Fahrerkarte" },
+    { "id": "ladung", "titel": "Ladungssicherung" },
+    { "id": "masse", "titel": "Maße & Gewichte" },
+    { "id": "adr", "titel": "Gefahrgut (ADR)" },
+    { "id": "unterwegs", "titel": "Panne, Unfall, Kontrolle" }
+  ],
+  "karten": [
+    {
+      "id": "lenkzeit-ueberblick",
+      "thema": "lenkzeit",
+      "titel": "Lenk- und Ruhezeiten auf einen Blick",
+      "quelle": "VO (EG) 561/2006 i. d. F. VO (EU) 2020/1054",
+      "stichworte": ["übersicht", "tabelle", "grenzwerte", "mobilitätspaket"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Regel", "Wert"],
+          "zeilen": [
+            ["Lenkzeit am Stück", "max. 4,5 h, dann 45 min Pause (15 + 30)"],
+            ["Tageslenkzeit", "9 h, 2× pro Woche 10 h"],
+            ["Wochenlenkzeit", "56 h"],
+            ["Doppelwoche", "90 h"],
+            ["Tagesruhe", "11 h (3 h + 9 h), reduziert 9 h (max. 3×)"],
+            ["Wochenruhe", "45 h, reduziert 24 h"],
+            ["Wochenruhe spätestens", "nach 6 × 24 h"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fahrtunterbrechung",
+      "thema": "lenkzeit",
+      "titel": "Fahrtunterbrechung nach 4,5 h",
+      "quelle": "Art. 7 VO (EG) 561/2006",
+      "stichworte": ["pause", "45 minuten", "15 30", "teilen", "geteilte pause", "lenkzeitunterbrechung"],
+      "bloecke": [
+        { "typ": "text", "text": "Nach höchstens 4,5 h Lenkzeit ist eine Fahrtunterbrechung von mindestens 45 min Pflicht." },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Teilbar: erst mindestens 15 min, dann mindestens 30 min.",
+            "Die Reihenfolge ist zwingend – 30 + 15 zählt nicht.",
+            "Die 4,5 h werden zusammengezählt. Andere Arbeit oder Bereitschaft unterbricht die Zählung nicht.",
+            "Eine Tages- oder Wochenruhe ersetzt die Fahrtunterbrechung.",
+            "Mit zweitem Fahrer: die 45 min dürfen im fahrenden Fahrzeug genommen werden, wenn man den Fahrer nicht unterstützt."
+          ]
+        },
+        { "typ": "merke", "text": "Am Tacho bewusst auf Pause (Bett) stellen – nach dem Anhalten steht er oft auf „andere Arbeit“." }
+      ]
+    },
+    {
+      "id": "tageslenkzeit",
+      "thema": "lenkzeit",
+      "titel": "Tageslenkzeit: 9 h, zweimal 10 h",
+      "quelle": "Art. 6 Abs. 1 VO (EG) 561/2006",
+      "stichworte": ["tag", "10 stunden", "verlängerung", "zehn"],
+      "bloecke": [
+        { "typ": "text", "text": "Die Tageslenkzeit ist die Lenkzeit zwischen zwei Ruhezeiten. Sie beträgt höchstens 9 h." },
+        { "typ": "liste", "punkte": ["Zweimal pro Woche (Montag 00:00 bis Sonntag 24:00) bis zu 10 h.", "Nicht genutzte Verlängerungen verfallen am Wochenende."] }
+      ]
+    },
+    {
+      "id": "wochenlenkzeit",
+      "thema": "lenkzeit",
+      "titel": "Woche 56 h, Doppelwoche 90 h",
+      "quelle": "Art. 6 Abs. 2 und 3 VO (EG) 561/2006",
+      "stichworte": ["woche", "doppelwoche", "zwei wochen", "56", "90"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Höchstens 56 h Lenkzeit pro Woche.",
+            "In zwei aufeinanderfolgenden Wochen zusammen höchstens 90 h – gleitend: Woche 1+2, 2+3, 3+4 …",
+            "Zusätzlich gilt die Wochenarbeitszeit nach dem Arbeitszeitgesetz."
+          ]
+        },
+        { "typ": "merke", "text": "Rechnung: Rest = kleinerer Wert aus (56 h − diese Woche) und (90 h − Vorwoche − diese Woche)." }
+      ]
+    },
+    {
+      "id": "tagesruhe",
+      "thema": "lenkzeit",
+      "titel": "Tägliche Ruhezeit und 24-h-Regel",
+      "quelle": "Art. 4 g, Art. 8 VO (EG) 561/2006",
+      "stichworte": ["ruhezeit", "11 stunden", "9 stunden", "reduziert", "geteilt", "3 + 9", "24 stunden", "feierabend"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Art", "Dauer"],
+          "zeilen": [
+            ["Regelmäßig", "mind. 11 h am Stück"],
+            ["Regelmäßig, geteilt", "3 h + 9 h (in dieser Reihenfolge)"],
+            ["Reduziert", "mind. 9 h, höchstens 3× zwischen zwei Wochenruhen"]
+          ]
+        },
+        { "typ": "text", "text": "24-h-Regel: Innerhalb von 24 h nach dem Ende der letzten Ruhezeit muss die neue Tagesruhe vollständig genommen sein." },
+        { "typ": "merke", "text": "Spätester Beginn = Ende der letzten Ruhe + 24 h − 11 h (reduziert: − 9 h). Beispiel: Ruhe endete 05:00 → spätestens 18:00 (reduziert 20:00)." },
+        { "typ": "text", "text": "Im Lkw erlaubt, wenn er eine Schlafmöglichkeit hat und steht. Reduzierte Tagesruhen müssen nicht ausgeglichen werden." }
+      ]
+    },
+    {
+      "id": "wochenruhe",
+      "thema": "lenkzeit",
+      "titel": "Wöchentliche Ruhezeit",
+      "quelle": "Art. 8 VO (EG) 561/2006",
+      "stichworte": ["wochenende", "45 stunden", "24 stunden", "reduzierte wochenruhe", "6 tage", "sechs"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Regelmäßig mindestens 45 h, reduziert mindestens 24 h.",
+            "Beginnt spätestens nach 6 × 24 h ab Ende der letzten Wochenruhe.",
+            "In zwei Wochen mindestens: 2 regelmäßige, oder 1 regelmäßige + 1 reduzierte."
+          ]
+        },
+        { "typ": "merke", "text": "Regelmäßige Wochenruhe (ab 45 h) NICHT im Lkw – der Arbeitgeber zahlt eine geeignete Unterkunft. Die reduzierte darf im stehenden Lkw mit Schlafmöglichkeit verbracht werden." }
+      ]
+    },
+    {
+      "id": "ausgleich",
+      "thema": "lenkzeit",
+      "titel": "Ausgleich reduzierter Wochenruhe",
+      "quelle": "Art. 8 Abs. 6 VO (EG) 561/2006",
+      "stichworte": ["nachholen", "en bloc", "dritte woche", "verkürzung"],
+      "bloecke": [
+        { "typ": "text", "text": "Die Verkürzung (45 h minus tatsächliche Dauer) muss am Stück bis zum Ende der dritten Folgewoche nachgeholt werden – angehängt an eine andere Ruhezeit von mindestens 9 h." },
+        { "typ": "merke", "text": "Beispiel: Wochenruhe von 30 h in KW 10 → 15 h Ausgleich bis Ende KW 13." },
+        { "typ": "text", "text": "Grenzüberschreitender Güterverkehr: zwei reduzierte Wochenruhen nacheinander sind im Ausland möglich, wenn in 4 Wochen mindestens 4 Wochenruhen liegen, davon 2 regelmäßige. Der Ausgleich für beide kommt dann vor der nächsten regelmäßigen Wochenruhe." }
+      ]
+    },
+    {
+      "id": "rueckkehr",
+      "thema": "lenkzeit",
+      "titel": "Rückkehr alle 4 Wochen",
+      "quelle": "Art. 8 Abs. 8a VO (EG) 561/2006",
+      "stichworte": ["nach hause", "heimkehr", "betriebssitz", "vier wochen"],
+      "bloecke": [
+        { "typ": "text", "text": "Das Unternehmen muss die Touren so planen, dass der Fahrer innerhalb von jeweils 4 Wochen zum Betriebssitz oder nach Hause zurückkehren kann, um dort mindestens eine regelmäßige Wochenruhe zu verbringen." }
+      ]
+    },
+    {
+      "id": "halteplatz",
+      "thema": "lenkzeit",
+      "titel": "Ausnahme: Parkplatz oder Zuhause erreichen",
+      "quelle": "Art. 12 VO (EG) 561/2006",
+      "stichworte": ["überschreiten", "notfall", "parkplatz", "art 12", "ausnahme"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Abweichen nur, wenn die Verkehrssicherheit nicht gefährdet ist, um einen geeigneten Halteplatz zu erreichen.",
+            "In Ausnahmefällen bis 1 h länger, um für die Wochenruhe Betriebssitz oder Wohnort zu erreichen; bis 2 h, wenn direkt davor 30 min Pause gemacht wurden.",
+            "Grund von Hand auf dem Ausdruck notieren. Verlängerung bis Ende der 3. Folgewoche ausgleichen."
+          ]
+        },
+        { "typ": "merke", "text": "Nicht planbar – nur bei unvorhergesehenen Ereignissen (Stau, Unfall, voller Parkplatz)." }
+      ]
+    },
+    {
+      "id": "arbeitszeit",
+      "thema": "lenkzeit",
+      "titel": "Arbeitszeit und Ruhepausen (ArbZG)",
+      "quelle": "§ 4 und § 21a ArbZG",
+      "stichworte": ["arbzg", "48 stunden", "60 stunden", "ruhepause", "30 minuten", "nachtarbeit", "bereitschaft"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Wöchentlich höchstens 48 h, bis 60 h, wenn der Schnitt über 4 Monate oder 16 Wochen bei 48 h bleibt.",
+            "Arbeitszeit = Lenken + andere Arbeit. Bereitschaftszeit zählt bei Fahrern nicht als Arbeitszeit.",
+            "Ruhepause: über 6 h Arbeit mind. 30 min, über 9 h mind. 45 min, in Abschnitten von mind. 15 min.",
+            "Nicht länger als 6 h am Stück ohne Pause arbeiten.",
+            "Bei Nachtarbeit (0–4 Uhr) höchstens 10 h Arbeitszeit am Tag."
+          ]
+        },
+        { "typ": "merke", "text": "Fahrtunterbrechung nach 561 und Ruhepause nach ArbZG sind zwei Regeln – beide gelten." }
+      ]
+    },
+    {
+      "id": "geltungsbereich",
+      "thema": "lenkzeit",
+      "titel": "Für wen gelten die Regeln?",
+      "quelle": "Art. 2, Art. 3 VO (EG) 561/2006; Fahrpersonalverordnung",
+      "stichworte": ["2,5 t", "3,5 t", "transporter", "leichte nutzfahrzeuge", "geltung", "juli 2026"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Güterverkehr mit Fahrzeugen über 3,5 t zulässiger Gesamtmasse (inklusive Anhänger).",
+            "Seit 1. Juli 2026: im grenzüberschreitenden Güterverkehr und in der Kabotage schon ab über 2,5 t – mit Tachopflicht.",
+            "Personenverkehr mit mehr als 9 Sitzplätzen.",
+            "Deutschland, Inland 2,8–3,5 t: Aufzeichnungspflicht nach Fahrpersonalverordnung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tacho-symbole",
+      "thema": "tacho",
+      "titel": "Tacho-Symbole",
+      "quelle": "VO (EU) 165/2014",
+      "stichworte": ["symbol", "lenkrad", "hammer", "bett", "bereitschaft", "tätigkeit"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Symbol", "Tätigkeit"],
+          "zeilen": [
+            ["Lenkrad", "Lenken (automatisch)"],
+            ["Zwei gekreuzte Hämmer", "Andere Arbeit"],
+            ["Quadrat mit Diagonale", "Bereitschaftszeit"],
+            ["Bett", "Pause / Ruhezeit"]
+          ]
+        },
+        { "typ": "merke", "text": "Bereitschaft ist keine Pause: Wartezeit an Rampe oder Grenze, deren Dauer vorher bekannt ist." }
+      ]
+    },
+    {
+      "id": "laendereintrag",
+      "thema": "tacho",
+      "titel": "Ländereintrag beim Grenzübertritt",
+      "quelle": "Art. 34 Abs. 7 VO (EU) 165/2014",
+      "stichworte": ["grenze", "land", "ausland", "grenzübertritt", "g2v2", "smart tacho"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Land eingeben bei Beginn und Ende der täglichen Arbeitszeit.",
+            "Beim Grenzübertritt: Land am ersten geeigneten Halteplatz nach der Grenze eingeben (seit 2. Februar 2022).",
+            "Intelligente Tachographen der 2. Version erfassen den Grenzübertritt selbst – trotzdem prüfen.",
+            "Be- und Entladung im Ausland erfassen (G2V2: Menü „Beladung/Entladung“)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nachweise",
+      "thema": "tacho",
+      "titel": "Nachweise: heute + 56 Tage",
+      "quelle": "Art. 36 VO (EU) 165/2014",
+      "stichworte": ["kontrolle", "mitführen", "ausdrucke", "28 tage", "56 tage", "urlaub", "krank"],
+      "bloecke": [
+        { "typ": "text", "text": "Mitführen und vorzeigen: der aktuelle Tag und die vorherigen 56 Tage (seit 31. Dezember 2024, vorher 28 Tage) – Fahrerkarte, Ausdrucke, handschriftliche Aufzeichnungen." },
+        { "typ": "text", "text": "Tage ohne Karte (Urlaub, Krankheit) beim nächsten Stecken der Karte manuell nachtragen. Ob zusätzlich eine Bescheinigung über berücksichtigungsfreie Tage verlangt wird, vor der Tour klären." }
+      ]
+    },
+    {
+      "id": "fahrerkarte",
+      "thema": "tacho",
+      "titel": "Fahrerkarte: verloren, defekt, abgelaufen",
+      "quelle": "Art. 28, 29, 35 VO (EU) 165/2014",
+      "stichworte": ["verlust", "diebstahl", "kaputt", "gültigkeit", "5 jahre", "ersatzkarte", "auslesen"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Gültig 5 Jahre. Neue Karte mindestens 15 Werktage vor Ablauf beantragen.",
+            "Verlust, Diebstahl, Defekt: innerhalb von 7 Kalendertagen Ersatz beantragen.",
+            "Bis dahin höchstens 15 Kalendertage ohne Karte fahren – mit Ausdruck zu Beginn und Ende der Schicht, Name, Führerscheinnummer, Unterschrift.",
+            "Das Unternehmen liest die Karte mindestens alle 28 Tage aus, den Fahrzeugspeicher spätestens alle 90 Tage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tacho-defekt",
+      "thema": "tacho",
+      "titel": "Tacho defekt",
+      "quelle": "VO (EU) 165/2014",
+      "stichworte": ["kaputt", "werkstatt", "ausfall", "störung"],
+      "bloecke": [
+        { "typ": "text", "text": "So bald wie möglich in die Werkstatt, spätestens nach 7 Tagen bzw. bei Rückkehr zum Betrieb. Bis dahin alle Tätigkeiten von Hand auf Ausdruck oder Papier notieren." }
+      ]
+    },
+    {
+      "id": "beiwerte",
+      "thema": "ladung",
+      "titel": "Beschleunigungsbeiwerte",
+      "quelle": "DIN EN 12195-1",
+      "stichworte": ["0,8 g", "0,5 g", "kräfte", "bremsen", "kurve", "massenkraft"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Richtung", "Beiwert"],
+          "zeilen": [
+            ["Nach vorn (Bremsen)", "0,8 g"],
+            ["Zur Seite (Kurve)", "0,5 g (Kippen: 0,7 g)"],
+            ["Nach hinten (Anfahren)", "0,5 g"]
+          ]
+        },
+        { "typ": "merke", "text": "10 t Ladung drücken beim Vollbremsen mit etwa 8 t (8 000 daN) nach vorn." }
+      ]
+    },
+    {
+      "id": "reibung",
+      "thema": "ladung",
+      "titel": "Reibbeiwerte",
+      "quelle": "DIN EN 12195-1, Herstellerangaben",
+      "stichworte": ["reibung", "μ", "mü", "antirutschmatte", "rutschhemmend", "gleitreibung"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Paarung (Richtwerte)", "μ"],
+          "zeilen": [
+            ["Antirutschmatte", "0,6"],
+            ["Holz auf Holz, trocken", "ca. 0,3–0,5"],
+            ["Holzpalette auf Alu/Stahl", "ca. 0,2–0,4"],
+            ["Stahl auf Stahl, glatt", "ca. 0,1–0,2"]
+          ]
+        },
+        { "typ": "merke", "text": "Reibung hilft, reicht aber nie allein. Nass, ölig oder vereist ist sie viel kleiner. Im Zweifel den kleineren Wert nehmen." }
+      ]
+    },
+    {
+      "id": "sicherungsarten",
+      "thema": "ladung",
+      "titel": "Niederzurren, Direktzurren, Formschluss",
+      "quelle": "DIN EN 12195-1, VDI 2700",
+      "stichworte": ["zurren", "gurte", "formschlüssig", "kraftschlüssig", "diagonalzurren", "schrägzurren", "wie viele gurte"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Art", "Wirkt über"],
+          "zeilen": [
+            ["Formschluss", "Ladung liegt lückenlos an Stirnwand, Bordwand oder anderer Ladung"],
+            ["Niederzurren", "Reibung – Gurt drückt die Ladung auf den Boden (STF wichtig)"],
+            ["Direktzurren", "Gurt verbindet Ladung direkt mit dem Zurrpunkt (LC wichtig)"]
+          ]
+        },
+        { "typ": "text", "text": "Vereinfachte Abschätzung ohne Sicherheitsfaktoren: nötige Sicherungskraft = Gewicht × (Beiwert − μ). Ein Niederzurr-Gurt bringt etwa 2 × μ × STF × sin(Winkel)." },
+        { "typ": "merke", "text": "Beispiel: 6 t, μ = 0,6, nach vorn → 6 000 daN × 0,2 = 1 200 daN. Gurt STF 500 daN, 90° → etwa 600 daN je Gurt → mindestens 2 Gurte. Für die Praxis Tabelle oder Rechner nach DIN EN 12195-1 nehmen." }
+      ]
+    },
+    {
+      "id": "zurrgurt-etikett",
+      "thema": "ladung",
+      "titel": "Zurrgurt-Etikett: LC und STF",
+      "quelle": "DIN EN 12195-2",
+      "stichworte": ["etikett", "lc", "stf", "daN", "blau", "polyester", "ablegen", "ratsche"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Angabe", "Bedeutung"],
+          "zeilen": [
+            ["LC", "Zurrkraft im geraden Zug (daN) – fürs Direktzurren"],
+            ["STF", "Vorspannkraft mit normaler Handkraft (daN) – fürs Niederzurren"],
+            ["SHF", "Normale Handkraft 50 daN"],
+            ["Blaues Etikett", "Polyester"]
+          ]
+        },
+        { "typ": "liste", "punkte": ["Ohne lesbares Etikett: Gurt ablegen.", "Ablegen bei Einschnitten, Scheuerstellen, kaputten Nähten, verformter Ratsche.", "Nie knoten, Kantenschutz an scharfen Kanten, Ratsche nicht mit Verlängerung spannen."] }
+      ]
+    },
+    {
+      "id": "aufbau",
+      "thema": "ladung",
+      "titel": "Aufbaufestigkeit (Code L / XL)",
+      "quelle": "DIN EN 12642",
+      "stichworte": ["stirnwand", "xl", "plane", "bordwand", "zertifikat"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Wand", "Code L", "Code XL"],
+          "zeilen": [
+            ["Stirnwand", "40 % der Nutzlast (max. 5 000 daN)", "50 %"],
+            ["Rückwand/Türen", "25 % (max. 3 100 daN)", "30 %"],
+            ["Seitenwände", "30 %", "40 %"]
+          ]
+        },
+        { "typ": "merke", "text": "Werte vom Zertifikat des Aufbaus nehmen. Plane allein (ohne XL-Zertifikat) ist keine Ladungssicherung." }
+      ]
+    },
+    {
+      "id": "ladung-verantwortung",
+      "thema": "ladung",
+      "titel": "Wer ist verantwortlich?",
+      "quelle": "§ 22, § 23 StVO, § 412 HGB",
+      "stichworte": ["verlader", "fahrer", "halter", "haftung", "verantwortung"],
+      "bloecke": [
+        { "typ": "liste", "punkte": ["Fahrer: Kontrolle vor und während der Fahrt – mit unsicherer Ladung nicht losfahren.", "Verlader/Absender: beförderungssicheres Verladen.", "Halter/Unternehmer: geeignetes Fahrzeug und Sicherungsmittel."] },
+        { "typ": "merke", "text": "Gurte nach den ersten Kilometern und nach starkem Bremsen nachspannen. Nach Teilentladung neu sichern." }
+      ]
+    },
+    {
+      "id": "abmessungen",
+      "thema": "masse",
+      "titel": "Abmessungen",
+      "quelle": "§ 32 StVZO",
+      "stichworte": ["breite", "höhe", "länge", "4 m", "2,55", "16,50", "18,75", "sattelzug", "gliederzug"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Maß", "Höchstwert"],
+          "zeilen": [
+            ["Breite", "2,55 m (Kühlaufbau 2,60 m)"],
+            ["Höhe", "4,00 m inklusive Ladung"],
+            ["Einzelfahrzeug", "12,00 m"],
+            ["Sattelzug", "16,50 m"],
+            ["Gliederzug", "18,75 m"]
+          ]
+        },
+        { "typ": "merke", "text": "Die echte Fahrzeughöhe kennen – Schild im Fahrerhaus, besonders vor Brücken." }
+      ]
+    },
+    {
+      "id": "gewichte",
+      "thema": "masse",
+      "titel": "Gewichte und Achslasten",
+      "quelle": "§ 34 StVZO",
+      "stichworte": ["40 t", "44 t", "kombinierter verkehr", "achslast", "gesamtgewicht", "zgm", "überladung"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Was", "Höchstwert"],
+          "zeilen": [
+            ["Einzelachse", "10 t"],
+            ["Antriebsachse", "11,5 t"],
+            ["Kfz 2 Achsen", "18 t"],
+            ["Kfz 3 Achsen", "25 t (26 t mit Luftfederung + Zwillingsbereifung)"],
+            ["Kfz 4 Achsen", "32 t"],
+            ["Zug mit mehr als 4 Achsen", "40 t"],
+            ["Kombinierter Verkehr", "44 t"]
+          ]
+        },
+        { "typ": "merke", "text": "Es gilt immer der kleinste Wert aus Gesetz und Zulassungsbescheinigung." }
+      ]
+    },
+    {
+      "id": "ueberstand",
+      "thema": "masse",
+      "titel": "Überstand der Ladung",
+      "quelle": "§ 22 StVO",
+      "stichworte": ["hinausragen", "fahne", "rote fahne", "1,5 m", "3 m", "kenntlich"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Nach hinten höchstens 1,5 m, bei Fahrten bis 100 km höchstens 3 m.",
+            "Mehr als 1 m über die Rückstrahler: hellrote Fahne (mind. 30 × 30 cm), Schild oder Zylinder; nachts rote Leuchte und roter Rückstrahler.",
+            "Nach vorn: ab 2,50 m Höhe nicht über die Vorderkante, darunter höchstens 50 cm.",
+            "Seitlich nicht über die Fahrzeugbreite hinaus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adr-klassen",
+      "thema": "adr",
+      "titel": "Gefahrklassen und Gefahrzettel",
+      "quelle": "ADR 2025",
+      "stichworte": ["klasse", "gefahrzettel", "label", "explosiv", "entzündbar", "giftig", "ätzend", "lithium"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Klasse", "Gefahr"],
+          "zeilen": [
+            ["1", "Explosive Stoffe"],
+            ["2.1 / 2.2 / 2.3", "Gase: entzündbar / nicht entzündbar, nicht giftig / giftig"],
+            ["3", "Entzündbare Flüssigkeiten (Benzin, Diesel)"],
+            ["4.1 / 4.2 / 4.3", "Entzündbar fest / selbstentzündlich / mit Wasser entzündbare Gase"],
+            ["5.1 / 5.2", "Oxidierend / organische Peroxide"],
+            ["6.1 / 6.2", "Giftig / ansteckungsgefährlich"],
+            ["7", "Radioaktiv"],
+            ["8", "Ätzend"],
+            ["9", "Verschiedene (umweltgefährdend, Lithiumbatterien)"]
+          ]
+        },
+        { "typ": "text", "text": "Gefahrzettel auf Versandstücken 10 × 10 cm, Großzettel an Tanks und Containern 25 × 25 cm." }
+      ]
+    },
+    {
+      "id": "orange-tafel",
+      "thema": "adr",
+      "titel": "Orange Warntafel lesen",
+      "quelle": "ADR 2025",
+      "stichworte": ["warntafel", "kemler", "gefahrnummer", "un-nummer", "x", "diesel", "benzin", "1202", "1203"],
+      "bloecke": [
+        { "typ": "text", "text": "40 × 30 cm, reflektierend. Ohne Nummern vorn und hinten bei Stückgut. Mit Nummern bei Tank und Schüttgut: oben Gefahrnummer, unten UN-Nummer." },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Erste Ziffer = Hauptgefahr: 2 Gas, 3 entzündbare Flüssigkeit, 4 entzündbarer Feststoff, 5 oxidierend, 6 giftig, 7 radioaktiv, 8 ätzend.",
+            "Doppelte Ziffer = stärkere Gefahr.",
+            "X davor = reagiert gefährlich mit Wasser."
+          ]
+        },
+        {
+          "typ": "tabelle",
+          "kopf": ["Stoff", "Gefahrnr.", "UN-Nr."],
+          "zeilen": [
+            ["Benzin", "33", "1203"],
+            ["Diesel / Heizöl leicht", "30", "1202"],
+            ["Propan", "23", "1978"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adr-ausruestung",
+      "thema": "adr",
+      "titel": "ADR-Ausrüstung und Feuerlöscher",
+      "quelle": "ADR 8.1.4, 8.1.5",
+      "stichworte": ["feuerlöscher", "12 kg", "ausrüstung", "augenspülung", "notfluchtmaske", "schaufel", "kanalabdeckung"],
+      "bloecke": [
+        {
+          "typ": "tabelle",
+          "kopf": ["Fahrzeug", "Feuerlöscher mindestens"],
+          "zeilen": [
+            ["Alle", "1 × 2 kg fürs Fahrerhaus"],
+            ["bis 3,5 t", "insgesamt 4 kg"],
+            ["3,5 bis 7,5 t", "insgesamt 8 kg, einer ≥ 6 kg"],
+            ["über 7,5 t", "insgesamt 12 kg, einer ≥ 6 kg"]
+          ]
+        },
+        {
+          "typ": "liste",
+          "punkte": [
+            "Je Fahrzeug: Unterlegkeil, 2 selbststehende Warnzeichen, Augenspülflüssigkeit (nicht bei Klasse 1 und 2).",
+            "Je Person: Warnweste, tragbare Leuchte ohne Metalloberfläche, Schutzhandschuhe, Augenschutz.",
+            "Klasse 2.3 / 6.1: Notfluchtmaske. Klassen 3, 4.1, 4.3, 8, 9: Schaufel, Kanalabdeckung, Auffangbehälter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adr-papiere",
+      "thema": "adr",
+      "titel": "ADR-Papiere und Schulung",
+      "quelle": "ADR 2025",
+      "stichworte": ["beförderungspapier", "schriftliche weisungen", "adr-schein", "schulungsbescheinigung", "tunnel"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Beförderungspapier mit UN-Nummer, Benennung, Gefahrzettel, Verpackungsgruppe, Menge, Tunnelcode.",
+            "Schriftliche Weisungen (4 Seiten) in einer Sprache, die die Besatzung versteht.",
+            "ADR-Schulungsbescheinigung: 5 Jahre gültig, Auffrischung im letzten Jahr.",
+            "Tunnelkategorien A (frei) bis E (am strengsten). Code im Beförderungspapier, z. B. (D/E)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tausend-punkte",
+      "thema": "adr",
+      "titel": "1000-Punkte-Regel",
+      "quelle": "ADR 1.1.3.6",
+      "stichworte": ["freistellung", "punkte", "beförderungskategorie", "kleinmengen"],
+      "bloecke": [
+        { "typ": "text", "text": "Menge × Faktor der Beförderungskategorie, für alle Güter zusammengezählt: Kategorie 1 × 50, Kategorie 2 × 3, Kategorie 3 × 1, Kategorie 4 unbegrenzt. Kategorie 0: keine Freistellung." },
+        { "typ": "text", "text": "Bis 1000 Punkte entfallen u. a. orange Tafeln und ADR-Schein. Pflicht bleiben: Beförderungspapier, ein Feuerlöscher 2 kg, Unterweisung, ordnungsgemäße Versandstücke, Ladungssicherung." },
+        { "typ": "merke", "text": "Begrenzte Mengen (LQ): ab mehr als 8 t LQ-Bruttomasse LQ-Kennzeichen vorn und hinten am Fahrzeug." }
+      ]
+    },
+    {
+      "id": "panne",
+      "thema": "unterwegs",
+      "titel": "Panne",
+      "quelle": "§ 15 StVO, § 53a StVZO",
+      "stichworte": ["liegenbleiben", "warndreieck", "warnweste", "absichern", "autobahn", "warnleuchte"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Warnblinker an, möglichst weit rechts oder auf den Seitenstreifen.",
+            "Warnweste anziehen, bevor du aussteigst – Beifahrerseite.",
+            "Warndreieck und Warnleuchte aufstellen: bei schnellem Verkehr etwa 100 m, auf der Autobahn eher 150–200 m, vor Kurven früher. Hinter der Schutzplanke zurückgehen.",
+            "Personen hinter die Schutzplanke.",
+            "Pannenhilfe und Disponent anrufen: Kilometerschild und Fahrtrichtung angeben.",
+            "Am Gefälle Unterlegkeile setzen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unfall",
+      "thema": "unterwegs",
+      "titel": "Unfall",
+      "quelle": "§ 142, § 323c StGB",
+      "stichworte": ["notruf", "112", "erste hilfe", "unfallflucht", "unfallbericht", "5 w"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Absichern wie bei einer Panne, Motor aus.",
+            "Erste Hilfe leisten, Notruf 112: Wo? Was? Wie viele Verletzte? Welche Verletzungen? Auf Rückfragen warten.",
+            "Bei Gefahrgut: schriftliche Weisungen befolgen, Feuerwehr auf UN-Nummer hinweisen.",
+            "Nicht unerlaubt entfernen: Personalien austauschen, angemessen warten, sonst Polizei rufen.",
+            "Fotos, Zeugen, Europäischer Unfallbericht. Keine Schuld anerkennen, nichts Unverstandenes unterschreiben.",
+            "Disponent informieren."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kontrolle",
+      "thema": "unterwegs",
+      "titel": "Kontrolle durch Polizei, BALM, Zoll",
+      "quelle": "Fahrpersonalgesetz, VO (EU) 165/2014",
+      "stichworte": ["bag", "balm", "polizei", "zoll", "sicherheitsleistung", "bußgeld", "kontrolleur"],
+      "bloecke": [
+        {
+          "typ": "liste",
+          "punkte": [
+            "Ruhig bleiben, Anweisungen befolgen, beim Aussteigen Warnweste.",
+            "Vorzeigen: Führerschein, Fahrerkarte, Nachweise der letzten 56 Tage, Fahrzeug- und Frachtpapiere, ggf. ADR-Papiere.",
+            "Bei Verstößen kann eine Sicherheitsleistung verlangt und die Weiterfahrt untersagt werden.",
+            "Angaben zur Person sind Pflicht, zum Vorwurf musst du nichts sagen.",
+            "Danach Disponent informieren, Kontrollbericht aufheben."
+          ]
+        }
+      ]
+    }
+  ]
+}
