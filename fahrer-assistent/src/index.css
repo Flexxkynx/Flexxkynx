@@ -3,6 +3,9 @@
 @import "@fontsource/space-grotesk/700.css";
 @import "tailwindcss";
 
+/* Nachtmodus per Klasse .dark auf <html> (Einstellung: wie das Handy / Hell / Nacht) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Design „Fahrerhaus bei Nacht“ (Claude Design, Dezember 2026):
  * Nachtblau als Grund, Amber als Signalfarbe wie die Tacho-Anzeige,

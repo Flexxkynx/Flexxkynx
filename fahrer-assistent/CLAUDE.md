@@ -2,8 +2,9 @@
 
 PWA fürs Handy für Berufskraftfahrer (Azubis und Profis): Lenk- und Ruhezeiten,
 Abfahrtskontrolle, Wissen, Prüfungstrainer, Berichtsheft. Muss offline im Lkw funktionieren.
-Der Gesamtplan steht in `PLAN.md`. Wir bauen in Phasen. **Nach jeder Phase nachfragen, bevor
-die nächste beginnt.**
+Der Gesamtplan steht in `PLAN.md`. **Stand: alle 8 Phasen umgesetzt** (Dezember 2026), dazu
+Tagesplan, Alarm, GPS-Automatik und ArbZG-Tagesgrenze. Bedienung und Online-Stellen: `README.md`.
+Bei größeren neuen Funktionen vorher nachfragen.
 
 ## Befehle
 

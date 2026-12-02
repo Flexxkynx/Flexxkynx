@@ -8,6 +8,14 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Fahrer-Assistent</title>
+    <script>
+      // Nachtmodus vor dem ersten Zeichnen setzen (kein weißes Aufblitzen)
+      try {
+        var d = JSON.parse(localStorage.getItem('fa:darstellung') || '"system"')
+        if (d === 'dunkel' || (d !== 'hell' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

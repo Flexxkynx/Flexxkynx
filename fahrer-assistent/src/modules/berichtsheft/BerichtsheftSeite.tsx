@@ -143,11 +143,7 @@ export default function BerichtsheftSeite() {
         <pre className="overflow-x-auto p-4 font-sans text-base leading-relaxed whitespace-pre-wrap">{text}</pre>
       </section>
 
-      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 pt-1">
-        <BigButton onClick={() => void kopieren()} className="shadow-lg">
-          {kopiert === 'ok' ? 'Kopiert ✓' : 'Kopieren'}
-        </BigButton>
-      </div>
+      <BigButton onClick={() => void kopieren()}>{kopiert === 'ok' ? 'Kopiert ✓' : 'Bericht kopieren'}</BigButton>
       {kopiert === 'fehler' && (
         <p className="text-base text-red-700 dark:text-red-400">Kopieren ging nicht – bitte den Text in der Vorschau markieren und kopieren.</p>
       )}

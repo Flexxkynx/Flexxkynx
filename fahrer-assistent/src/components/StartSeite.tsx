@@ -1,4 +1,6 @@
 import { heuteIso } from '../lib/datum'
+import { kalenderwoche, montagVon, type WochenEintrag } from '../modules/berichtsheft/bericht'
+import { fehlerFragen, gesamtProzent, type Stand } from '../modules/quiz/quiz'
 import { useStoredState } from '../lib/storage'
 import { useJetzt } from '../lib/useJetzt'
 import { MODULE } from '../modules'
@@ -77,28 +79,75 @@ function AbfahrtStatus() {
   )
 }
 
-/** Startseite: Status von heute + große Kacheln zu allen Modulen */
+function Begruessung() {
+  const jetzt = new Date(useJetzt(60_000))
+  const h = jetzt.getHours()
+  const gruss = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend'
+  return (
+    <div className="px-1 pb-1">
+      <p className="text-sm font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400">
+        {jetzt.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}
+      </p>
+      <p className="font-display text-3xl font-bold">{gruss}</p>
+    </div>
+  )
+}
+
+function KleinStatus() {
+  const [stand, , geladenQ] = useStoredState<Stand>('quiz:stand', {})
+  const [wochen, , geladenB] = useStoredState<Record<string, WochenEintrag>>('bericht:wochen', {})
+  if (!geladenQ || !geladenB) return null
+  const montag = montagVon(new Date())
+  const bericht = wochen[montag]
+  const berichtOk = !!bericht?.taetigkeiten.trim()
+  const fehler = fehlerFragen(stand).length
+  const kachel = 'flex min-h-24 flex-col justify-between rounded-[18px] bg-white p-4 ring-1 ring-slate-200 dark:bg-nacht-800 dark:ring-nacht-600'
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <a href="#/quiz" className={kachel}>
+        <span className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
+          <Icon name="quiz" className="size-5 text-akzent-600 dark:text-akzent-400" /> Prüfung
+        </span>
+        <span className="font-display text-3xl font-bold tabular-nums">{gesamtProzent(stand)}%</span>
+        <span className="text-sm text-slate-600 dark:text-slate-400">{fehler ? `${fehler} zum Wiederholen` : 'gekonnt'}</span>
+      </a>
+      <a href="#/bericht" className={kachel}>
+        <span className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
+          <Icon name="bericht" className="size-5 text-akzent-600 dark:text-akzent-400" /> Bericht
+        </span>
+        <span className="font-display text-3xl font-bold">KW {kalenderwoche(montag)}</span>
+        <span className={`text-sm font-semibold ${berichtOk ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'}`}>
+          {berichtOk ? 'ausgefüllt ✓' : 'noch offen'}
+        </span>
+      </a>
+    </div>
+  )
+}
+
+/** Startseite: Gruß, Status von heute, Module als Kacheln */
 export function StartSeite() {
   return (
     <div className="space-y-3">
+      <Begruessung />
       <LenkzeitStatus />
       <AbfahrtStatus />
-      <h2 className="px-1 pt-3 text-sm font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400">Module</h2>
-      {MODULE.map((m) => (
-        <a
-          key={m.id}
-          href={`#/${m.id}`}
-          className="flex min-h-[4.25rem] items-center gap-4 rounded-[18px] bg-white p-3.5 ring-1 ring-slate-200 active:bg-slate-50 dark:bg-nacht-800 dark:ring-nacht-600 dark:active:bg-nacht-600"
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-akzent-500/15 text-akzent-700 dark:text-akzent-400">
-            <Icon name={m.icon} className="size-6" />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-base font-bold">{m.titel}</span>
-            <span className="block text-sm text-slate-600 dark:text-slate-400">{m.beschreibung}</span>
-          </span>
-        </a>
-      ))}
+      <KleinStatus />
+      <h2 className="px-1 pt-3 text-sm font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400">Alle Module</h2>
+      <div className="grid grid-cols-2 gap-3">
+        {MODULE.map((m) => (
+          <a
+            key={m.id}
+            href={`#/${m.id}`}
+            className="flex min-h-32 flex-col gap-2 rounded-[18px] bg-white p-4 ring-1 ring-slate-200 active:bg-slate-50 dark:bg-nacht-800 dark:ring-nacht-600 dark:active:bg-nacht-600"
+          >
+            <span className="grid size-12 place-items-center rounded-2xl bg-akzent-500/15 text-akzent-700 dark:text-akzent-400">
+              <Icon name={m.icon} className="size-7" />
+            </span>
+            <span className="text-base leading-tight font-bold">{m.titel}</span>
+            <span className="text-sm leading-snug text-slate-600 dark:text-slate-400">{m.beschreibung}</span>
+          </a>
+        ))}
+      </div>
     </div>
   )
 }

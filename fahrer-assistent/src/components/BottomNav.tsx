@@ -1,7 +1,7 @@
 import { MODULE } from '../modules'
 import { Icon } from './Icon'
 
-/** Untere Navigation – große Ziele (≥ 64 px), mit dem Daumen erreichbar */
+/** Untere Navigation – große Ziele (≥ 64 px), aktives Modul mit Farbfläche hinter dem Symbol */
 export function BottomNav({ aktiv }: { aktiv: string }) {
   return (
     <nav
@@ -16,11 +16,13 @@ export function BottomNav({ aktiv }: { aktiv: string }) {
               <a
                 href={`#/${m.id}`}
                 aria-current={ist ? 'page' : undefined}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold ${
-                  ist ? 'text-akzent-600 dark:text-akzent-400' : 'text-slate-500 dark:text-slate-400'
+                className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${
+                  ist ? 'text-akzent-700 dark:text-akzent-400' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <Icon name={m.icon} className="size-7" />
+                <span className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${ist ? 'bg-akzent-500/20' : ''}`}>
+                  <Icon name={m.icon} className="size-6" />
+                </span>
                 {m.kurz}
               </a>
             </li>
